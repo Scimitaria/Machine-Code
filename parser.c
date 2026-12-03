@@ -43,10 +43,10 @@ int current_size=0;
         return machine_code;
     }
 
-    u_int32_t parse_binary_op(FILE* file){
-        u_int32_t code = 0b0000000000000000;
+    u_int8_t parse_binary_op(FILE* file){
+        u_int8_t code = 0;
 
-        int i=15;
+        int i=7;
         while(i>=0){
             char c = peek(file);
             if(isspace(c)){
@@ -58,7 +58,9 @@ int current_size=0;
             switch(getc(file)){
                 case '1': code |= (1<<i);break;
                 case '0': break;
-                default: perror("Non-binary character");
+                default: 
+									perror("Non-binary character");
+									exit(EXIT_FAILURE);
             }
             i--;
         }
@@ -85,10 +87,10 @@ int current_size=0;
                 c = peek(file);
                 continue;
             }
-            u_int32_t code = parse_binary_op(file);
+            u_int8_t code = parse_binary_op(file);
 
             current_size++;
-            machine_code = realloc(machine_code, current_size * sizeof(u_int32_t));
+            machine_code = realloc(machine_code, current_size * sizeof(u_int8_t));
             machine_code[current_size-1] = code;
 
             //printf("%c, %d\n", c, current_size);
