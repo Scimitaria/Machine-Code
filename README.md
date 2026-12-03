@@ -84,3 +84,12 @@ And, at the top of print.s:
 ## ASM Parsing
 
 `gen` can take a filepath from `/asm/` as an argument, which will cue `asm_parser.c` to disassemble it.
+
+---
+
+## Alt OS Notes
+
+By default this program is designed for Apple Silicon ARM64 machine code.  
+The executable has been extended to work with Linux and Windows x86 machine code.  
+The Linux version has been lightly tested and works.  
+The Windows version *theoretically* works, but can't be tested on complex programs reliably due to the dynamic nature of IAT call addresses.
