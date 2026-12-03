@@ -90,6 +90,8 @@
 
 int main(int argc, char *argv[]) {
     //TODO: check flag for bin/hex, default to parse if not
+    //x86: getc(file); ((c=getc(file))=='x'||c==' ') ? parseHex() : parseBinary();
+    //ARM: same thing but get 8 times
     printf("Return code: %d\n", exec(argv[1]));
     return 0;
 }
