@@ -107,11 +107,11 @@ uint32_t add(uint8_t destination, uint8_t op1, uint16_t op2, bool is_immediate, 
     code |= isX;
 
     code <<= 1;
-    u_int8_t isSub = 0b0; //is add, not sub
+    uint8_t isSub = 0b0; //is add, not sub
     code |= isSub;
 
     code <<= 1;
-    u_int8_t setFlags = 0b0; //do not set additional flags
+    uint8_t setFlags = 0b0; //do not set additional flags
     code |= setFlags;
 
     if(is_immediate){
@@ -169,7 +169,7 @@ uint32_t add(uint8_t destination, uint8_t op1, uint16_t op2, bool is_immediate, 
         code |= op2; //register value to add
 
         code <<= 6;
-        u_int8_t imm6 = 0b000000; //no additional flags
+        uint8_t imm6 = 0b000000; //no additional flags
         code |= imm6;
 
         code <<= 5;
@@ -188,11 +188,11 @@ uint32_t sub(uint8_t destination, uint8_t op1, uint16_t op2, bool is_immediate, 
     code |= isX;
 
     code <<= 1;
-    u_int8_t isSub = 0b1; //is sub
+    uint8_t isSub = 0b1; //is sub
     code |= isSub;
 
     code <<= 1;
-    u_int8_t setFlags = 0b0; //do not set additional flags
+    uint8_t setFlags = 0b0; //do not set additional flags
     code |= setFlags;
 
     if(is_immediate){
@@ -223,7 +223,7 @@ uint32_t sub(uint8_t destination, uint8_t op1, uint16_t op2, bool is_immediate, 
         code |= op2; //register value to sub
 
         code <<= 6;
-        u_int8_t imm6 = 0b000000; //no additional flags
+        uint8_t imm6 = 0b000000; //no additional flags
         code |= imm6;
 
         code <<= 5;
@@ -285,7 +285,7 @@ uint32_t msub(uint8_t destination, uint8_t op1, uint8_t op2, uint8_t op3, bool i
     code |= op2; //second register value to mult
 
     code <<= 1;
-    u_int8_t isMSub = 0b1; //MSUB subs product from third register
+    uint8_t isMSub = 0b1; //MSUB subs product from third register
     code |= isMSub;
 
     code <<= 5;
@@ -307,7 +307,7 @@ uint32_t udiv(uint8_t destination, uint8_t numerator, uint8_t denominator, bool 
     code |= isX;
 
     code <<= 10;
-    u_int16_t fixed = 0b0011010110; //don't have the fixed breakdown on this one
+    uint16_t fixed = 0b0011010110; //don't have the fixed breakdown on this one
     code |= fixed;
 
     code <<= 5;
@@ -380,11 +380,11 @@ uint32_t cmp(uint8_t op1, uint16_t op2, bool is_immediate, bool isX){
     code |= isX;
 
     code <<= 1;
-    u_int8_t isSub = 0b1; //is sub
+    uint8_t isSub = 0b1; //is sub
     code |= isSub;
 
     code <<= 1;
-    u_int8_t setFlags = 0b1; //set flags for CMP
+    uint8_t setFlags = 0b1; //set flags for CMP
     code |= setFlags;
 
     if(is_immediate){
@@ -400,18 +400,18 @@ uint32_t cmp(uint8_t op1, uint16_t op2, bool is_immediate, bool isX){
         code |= op2;
     } else {
         code <<= 5;
-        u_int8_t opcode = 0b01011; //opcode for add/sub
+        uint8_t opcode = 0b01011; //opcode for add/sub
         code |= opcode;
 
         code <<= 3;
-        u_int8_t shift = 0b000; //no shift
+        uint8_t shift = 0b000; //no shift
         code |= shift;
 
         code <<= 5;
         code |= op2; //register value to compare
 
         code <<= 6;
-        u_int8_t imm6 = 0b000000; //no additional flags
+        uint8_t imm6 = 0b000000; //no additional flags
         code |= imm6;
     }
 
@@ -419,7 +419,7 @@ uint32_t cmp(uint8_t op1, uint16_t op2, bool is_immediate, bool isX){
     code |= op1; //second register value to compare
 
     code <<= 5;
-    u_int8_t destination = 0b11111; // XZR ; throws result away
+    uint8_t destination = 0b11111; // XZR ; throws result away
     code |= destination;
     
     return code;

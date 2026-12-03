@@ -1,3 +1,3 @@
 @echo off
 :: Need to add C:\bin\ to PATH for this to work
-cl /O2 /DNDEBUG /GL *.c /Fe:C:\bin\mc.exe /link /LTCG
+gcc /O2 /DNDEBUG /flto *.c -o C:\bin\mc.exe

@@ -1,4 +1,3 @@
-#include <sys/mman.h>
 #include "parser.h"
 
 #if defined(_Win32) || defined(_Win64)
@@ -6,8 +5,8 @@
     #define NOMINMAX
     #include <windows.h>
     int exec(char* fpath){
-        u_int8_t* machine_code = parse(fpath);
-        size_t MC_SIZE = sizeof(u_int8_t)*current_size;
+        uint8_t* machine_code = parse(fpath);
+        size_t MC_SIZE = sizeof(uint8_t)*current_size;
 
         void *exec_mem = VirtualAlloc(NULL, MC_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
 
@@ -30,9 +29,11 @@
         return r;
     }
 #elif defined(__linux__)
+    #include <sys/mman.h>
+
     int exec(char* fpath){
-        u_int8_t* machine_code = parse(fpath);
-        size_t MC_SIZE = sizeof(u_int8_t)*current_size;
+        uint8_t* machine_code = parse(fpath);
+        size_t MC_SIZE = sizeof(uint8_t)*current_size;
 
         void *mem = mmap(
             NULL,                               // Let the kernel choose the address
@@ -59,9 +60,11 @@
         return r;
     }
 #else //Mac, we hope
+    #include <sys/mman.h>
+
     int exec(char* fpath){
-        u_int32_t* machine_code = parse(fpath);
-        size_t MC_SIZE = sizeof(u_int32_t)*current_size;
+        uint32_t* machine_code = parse(fpath);
+        size_t MC_SIZE = sizeof(uint32_t)*current_size;
 
         // Allocate isolated memory page for rwx in JIT
         //       starting addr, size,        read | write, local to process | unshared | allows toggle between w,x via JIT

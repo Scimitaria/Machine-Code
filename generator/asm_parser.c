@@ -1,6 +1,6 @@
 #include "parse_ops.h"
 
-u_int32_t readLine(FILE* input){
+uint32_t readLine(FILE* input){
     for(;;){
         int c;
         while((c = getc(input)) != EOF && isspace(c));
@@ -72,17 +72,17 @@ u_int32_t readLine(FILE* input){
         skipLine(input);
     }
 }
-u_int32_t* parse(char* fpath, int* size){
+uint32_t* parse(char* fpath, int* size){
     FILE *file = fopen(fpath, "r");
     if (file == NULL) error("Error opening file");
 
-    u_int32_t* machine_code = malloc(sizeof(u_int32_t)*(*size));
+    uint32_t* machine_code = malloc(sizeof(uint32_t)*(*size));
     while(skipToNextToken(file)){
         (*size)++;
-        u_int32_t code = readLine(file);
+        uint32_t code = readLine(file);
         if(code==0x00000000) continue; //skip edge cases
         print_hex(code);
-        machine_code = realloc(machine_code, (*size) * sizeof(u_int32_t));
+        machine_code = realloc(machine_code, (*size) * sizeof(uint32_t));
         machine_code[(*size)-1] = code;
     }
 
@@ -97,7 +97,7 @@ int main(int argc, char *argv[]){
         char* fpath = argv[1];
 
         int mc_size = 0;
-        u_int32_t* machine_code = parse(fpath,&mc_size);
+        uint32_t* machine_code = parse(fpath,&mc_size);
 
         //for(int i=0; i<mc_size; i++) print_hex(machine_code[i]);
 

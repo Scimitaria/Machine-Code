@@ -49,7 +49,7 @@ The functions can be called in `main` and printed with `print_binary` and `print
 ## Execution
 
 Execution has two phases: 
-- `parser.c` assembles a file into a `u_int32_t` array
+- `parser.c` assembles a file into a `uint32_t` array
 - `runner.c` executes the program on JIT-allocated memory. 
 
 This process can be shortcut with `run`, which takes a path from `/bin/` to a file.

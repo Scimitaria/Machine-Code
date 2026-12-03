@@ -3,13 +3,13 @@
 int current_size=0;
 
 #if defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || defined(_M_IX86)
-    u_int8_t* parse_hex(char* fpath){
+    uint8_t* parse_hex(char* fpath){
         //open as binary
         FILE *file = fopen(fpath, "r");
         if (file == NULL) perror("Error opening file");
 
         current_size = 0;
-        u_int8_t* machine_code = malloc(sizeof(u_int8_t)*current_size);
+        uint8_t* machine_code = malloc(sizeof(uint8_t)*current_size);
 
         char c = '\0';
         char str[20] = "";
@@ -29,8 +29,8 @@ int current_size=0;
 
                 //append
                 current_size++;
-                machine_code = realloc(machine_code, current_size * sizeof(u_int8_t));
-                machine_code[current_size-1]=(u_int8_t)strtoul(str,NULL,16);
+                machine_code = realloc(machine_code, current_size * sizeof(uint8_t));
+                machine_code[current_size-1]=(uint8_t)strtoul(str,NULL,16);
 
                 //reset string
                 str[0] = '\0';
@@ -43,8 +43,8 @@ int current_size=0;
         return machine_code;
     }
 
-    u_int8_t parse_binary_op(FILE* file){
-        u_int8_t code = 0;
+    uint8_t parse_binary_op(FILE* file){
+        uint8_t code = 0;
 
         int i=7;
         while(i>=0){
@@ -66,12 +66,12 @@ int current_size=0;
         }
         return code;
     }
-    u_int8_t* parse_binary(char *fpath){
+    uint8_t* parse_binary(char *fpath){
         FILE *file = fopen(fpath, "r");
         if (file == NULL) perror("Error opening file");
 
         current_size = 0;
-        u_int8_t* machine_code = malloc(sizeof(u_int8_t)*current_size);
+        uint8_t* machine_code = malloc(sizeof(uint8_t)*current_size);
 
         char c = peek(file);
         while(c!=EOF){
@@ -87,10 +87,10 @@ int current_size=0;
                 c = peek(file);
                 continue;
             }
-            u_int8_t code = parse_binary_op(file);
+            uint8_t code = parse_binary_op(file);
 
             current_size++;
-            machine_code = realloc(machine_code, current_size * sizeof(u_int8_t));
+            machine_code = realloc(machine_code, current_size * sizeof(uint8_t));
             machine_code[current_size-1] = code;
 
             //printf("%c, %d\n", c, current_size);
@@ -101,7 +101,7 @@ int current_size=0;
         return machine_code;
     }
 
-    u_int8_t* parse(char* fpath){
+    uint8_t* parse(char* fpath){
         FILE *file = fopen(fpath, "r");
         
         char c = peek(file);
@@ -129,13 +129,13 @@ int current_size=0;
     }
 
 #else //ARM
-    u_int32_t* parse_hex(char* fpath){
+    uint32_t* parse_hex(char* fpath){
         //open as binary
         FILE *file = fopen(fpath, "r");
         if (file == NULL) perror("Error opening file");
 
         current_size = 0;
-        u_int32_t* machine_code = malloc(sizeof(u_int32_t)*current_size);
+        uint32_t* machine_code = malloc(sizeof(uint32_t)*current_size);
 
         char c = '\0';
         char str[20] = "";
@@ -155,8 +155,8 @@ int current_size=0;
 
                 //append
                 current_size++;
-                machine_code = realloc(machine_code, current_size * sizeof(u_int32_t));
-                machine_code[current_size-1]=(u_int32_t)strtoul(str,NULL,16);
+                machine_code = realloc(machine_code, current_size * sizeof(uint32_t));
+                machine_code[current_size-1]=(uint32_t)strtoul(str,NULL,16);
 
                 //reset string
                 str[0] = '\0';
@@ -169,8 +169,8 @@ int current_size=0;
         return machine_code;
     }
 
-    u_int32_t parse_binary_op(FILE* file){
-        u_int32_t code = 0b00000000000000000000000000000000;
+    uint32_t parse_binary_op(FILE* file){
+        uint32_t code = 0b00000000000000000000000000000000;
 
         int i=31;
         while(i>=0){
@@ -190,12 +190,12 @@ int current_size=0;
         }
         return code;
     }
-    u_int32_t* parse_binary(char *fpath){
+    uint32_t* parse_binary(char *fpath){
         FILE *file = fopen(fpath, "r");
         if (file == NULL) perror("Error opening file");
 
         current_size = 0;
-        u_int32_t* machine_code = malloc(sizeof(u_int32_t)*current_size);
+        uint32_t* machine_code = malloc(sizeof(uint32_t)*current_size);
 
         char c = peek(file);
         while(c!=EOF){
@@ -211,10 +211,10 @@ int current_size=0;
                 c = peek(file);
                 continue;
             }
-            u_int32_t code = parse_binary_op(file);
+            uint32_t code = parse_binary_op(file);
 
             current_size++;
-            machine_code = realloc(machine_code, current_size * sizeof(u_int32_t));
+            machine_code = realloc(machine_code, current_size * sizeof(uint32_t));
             machine_code[current_size-1] = code;
 
             //printf("%c, %d\n", c, current_size);
@@ -225,7 +225,7 @@ int current_size=0;
         return machine_code;
     }
 
-    u_int32_t* parse(char* fpath){
+    uint32_t* parse(char* fpath){
         FILE *file = fopen(fpath, "r");
         
         char c = peek(file);
