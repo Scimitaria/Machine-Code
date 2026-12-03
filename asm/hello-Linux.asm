@@ -1,14 +1,14 @@
 ; Linux x86-64
 
-section .data
+section .rodata
     msg db "Hello, World!", 10    ; Define string with newline (ASCII 10)
     len equ $ - msg               ; Calculate string length
 section .text
-  global _main
-  _main:
+  global _start
+	_start:
     MOV RAX, 1  ; System call number for sys_write
     MOV RDI, 1  ; File descriptor 1 (stdout)
-    MOV RDI, msg   ; Pointer to the message
+    MOV RSI, msg   ; Pointer to the message
     MOV RDX, len   ; Message length
     syscall        ; Invoke the kernel
 

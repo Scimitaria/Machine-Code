@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 
 #trace errors with: gcc -Wall -Wextra -fsanitize=address -g *.c -o runner
 gcc *.c -o runner
