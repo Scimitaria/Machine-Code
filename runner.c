@@ -1,6 +1,6 @@
 #include "parser.h"
 
-#if defined(_Win32) || defined(_Win64)
+#if defined(_Win32) || defined(_Win64) || defined(__MINGW32__) || defined(__MINGW64__)
     #define WIN32_LEAN_AND_MEAN
     #define NOMINMAX
     #include <windows.h>
