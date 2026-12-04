@@ -7,9 +7,9 @@ section .data
     msg db "Hello, World!", 13, 10 ; Define string with newline (ASCII 10)
     len equ $ - msg                ; Calculate string length
 section .bss
-    written dq 0
+    written resd 1
 section .text
-  .global _main
+  global _main
   _main:
     SUB RSP, 56                 ; 32 shadow + 8 for 5th arg + 16 alignment
 
@@ -24,5 +24,3 @@ section .text
     call _WriteConsoleA
 
     RET
-main endp
-end
