@@ -1,6 +1,13 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026/12/03
+
+### Added
+- Cross-platform support:
+- x86_64 Linux (tested)
+- x86_64 Windows (dubious due to dynamic IAT addressing)
+
 ## [1.2.1] - 2026/11/20
 
 ### Fixed
